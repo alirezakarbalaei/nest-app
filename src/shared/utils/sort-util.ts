@@ -1,7 +1,7 @@
 import { Sort } from 'src/shared/dtos/general-query.dto';
 
-export const sortFunction = (sort: Sort) => {
-  let sortObject: any = {};
+export const sortFunction = (sort: Sort): Record<string, 1 | -1> => {
+  let sortObject: Record<string, 1 | -1> = {};
 
   if (sort === Sort.Title) {
     sortObject = { title: 1 };

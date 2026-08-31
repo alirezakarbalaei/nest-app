@@ -18,5 +18,5 @@ export class GeneralQueryDto {
   title?: string;
   @IsOptional()
   @IsEnum(Sort)
-  sort?: Sort;
+  sort!: Sort.CreatedAt;
 }

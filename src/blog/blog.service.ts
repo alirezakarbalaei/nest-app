@@ -2,9 +2,9 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { BlogDto } from './dtos/blog.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Blog } from './schemas/blog.schema';
-import { Model } from 'mongoose';
-import { BlogQueryDto } from './dtos/blog-query.dto';
+import { FilterQuery, Model } from 'mongoose';
 import { sortFunction } from 'src/shared/utils/sort-util';
+import { BlogQueryDto } from './dtos/blog-query.dto';
 
 @Injectable()
 export class BlogService {
@@ -16,7 +16,7 @@ export class BlogService {
     console.log(queryParams);
 
     const { page = 1, limit = 5, title, sort } = queryParams;
-    const query: any = {};
+    const query: FilterQuery<Blog> = {};
     if (title) {
       query.title = { $regex: title, $options: 'i' };
     }
