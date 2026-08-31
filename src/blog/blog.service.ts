@@ -4,6 +4,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Blog } from './schemas/blog.schema';
 import { Model } from 'mongoose';
 import { BlogQueryDto } from './dtos/blog-query.dto';
+import { sortFunction } from 'src/shared/utils/sort-util';
 
 @Injectable()
 export class BlogService {
@@ -14,14 +15,19 @@ export class BlogService {
   async findAll(queryParams: BlogQueryDto) {
     console.log(queryParams);
 
-    const { page = 1, limit = 5, title } = queryParams;
+    const { page = 1, limit = 5, title, sort } = queryParams;
     const query: any = {};
     if (title) {
       query.title = { $regex: title, $options: 'i' };
     }
+
+    const sortObject = sortFunction(sort);
+
     const blogs = await this.blogModel
       .find(query)
       .skip(page - 1)
+      .sort(sortObject)
+      .select({ __v: 0 })
       .limit(limit)
       .exec();
 
